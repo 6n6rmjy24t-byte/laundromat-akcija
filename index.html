@@ -90,7 +90,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,11vw,52px);line-height:1.05;col
   <label for="email" data-t="email">E-pasts</label>
   <input id="email" type="email" inputmode="email" autocomplete="email">
   <label for="phone" data-t="phone">Telefons</label>
-  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+371">
+  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="2X XXX XXX" maxlength="16">
   <div class="check"><input id="consent" type="checkbox"><label for="consent"><span data-t="consentA">Esmu iepazinies ar</span> <a id="rulesLink" href="https://www.laundromat.lv" target="_blank" rel="noopener" style="color:#e1251b" data-t="rules">akcijas noteikumiem</a> <span data-t="consentB">un piekrītu savu datu apstrādei akcijas norises nolūkā. *</span></label></div>
   <div class="check"><input id="marketing" type="checkbox"><label for="marketing" data-t="marketing">Piekrītu saņemt Laundromat jaunumus un piedāvājumus e-pastā. Piekrišanu varu atsaukt jebkurā brīdī. *</label></div>
   <button class="btn red" type="submit" data-t="submit">Saņemt kasāmo kartīti</button>
@@ -132,6 +132,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,11vw,52px);line-height:1.05;col
 .result .prize{font-size:24px;font-weight:600;color:var(--red);margin:4px 0 12px}
 .codebox{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
 .code{font-weight:600;font-size:clamp(20px,6vw,26px);letter-spacing:2px;overflow-wrap:anywhere;color:var(--bg);background:#eef7fa;border:2px dashed var(--red);border-radius:10px;padding:10px;font-variant-numeric:tabular-nums}
+.mailbox{display:block;text-align:center;padding:14px;border:1.5px dashed currentColor;border-radius:10px}.mailtxt{font-size:16px;line-height:1.4;word-break:break-word}.mailhint{font-size:13px;opacity:.75;margin-top:6px}
 .copy{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--indigo);color:#fff;font-weight:600;font-size:16px;padding:0 14px;text-transform:uppercase;letter-spacing:.03em}
 .result .valid{color:var(--cink);font-size:16px;background:#fdeceb;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
 .how{text-align:left;background:#f4f8fa;border-radius:12px;padding:14px 16px;margin:12px 0}
@@ -171,7 +172,7 @@ const T = {
     consH: 'Paldies, ka piedalījies!', consSub: 'Tava dāvana:', yourGift: 'Tava dāvana',
     valid: d => 'Kods jāizmanto nedēļas laikā – derīgs līdz <b>' + d + '</b>.',
     step1: '1. solis no 2 · Tavi dati', step2: '2. solis no 2 · Nokasi kartīti',
-    how: 'Kā izmantot kodu', how1: 'Atver Laundromat aplikāciju', how2: 'Ievadi kodu', how3: 'Izmanto jebkurā Laundromat filiālē', ticketTop: 'LAUNDROMAT · 24.–26.12.',
+    how: 'Kā izmantot kodu', how1: 'Atver Laundromat aplikāciju', how2: 'Ievadi kodu no e-pasta', how3: 'Izmanto jebkurā Laundromat filiālē', ticketTop: 'LAUNDROMAT · 24.–26.12.',
     demo: 'Demo versija: dati netiek saglabāti',
     first: 'Vārds', last: 'Uzvārds', email: 'E-pasts', phone: 'Telefons',
     reg: 'Reģ. nr.', city: 'Rīga, Latvija', mail: 'E-pasts', tel: 'Tālrunis',
@@ -183,7 +184,9 @@ const T = {
     submit: 'Saņemt kasāmo kartīti',
     eName: 'Lūdzu, ievadi vārdu un uzvārdu.',
     eEmail: 'Lūdzu, ievadi derīgu e-pasta adresi.',
-    ePhone: 'Lūdzu, ievadi derīgu telefona numuru.',
+    ePhone: 'Telefona numuram jābūt 8 cipariem un jāsākas ar 2 (piem., 20000000).',
+    eEmailFake: 'Šī e-pasta adrese neizskatās īsta. Lūdzu, ievadi savu pastāvīgo e-pastu.',
+    eEmailTypo: d => 'Vai domāji @' + d + '? Lūdzu, pārbaudi e-pasta adresi.',
     eConsent: 'Lai piedalītos, jāpiekrīt akcijas noteikumiem.',
     eMarketing: 'Lai piedalītos, jāpiekrīt Laundromat jaunumu saņemšanai e-pastā.',
     hint: 'Nokasi kartīti ar pirkstu vai peli',
@@ -192,7 +195,9 @@ const T = {
     youWon: 'Tu laimēji',
     loseH: 'Šoreiz nepaveicās…', loseP1: 'Paldies, ka piedalījies! Mēģini vēlreiz rīt.', loseP2: 'Priecīgus Ziemassvētkus no Laundromat!',
     winH: 'Apsveicam!', winSub: 'Tu laimēji:',
-    sent: e => 'Kods nosūtīts arī uz <b>' + e + '</b>.',
+    sent: e => 'Tavs atlaides kods ir nosūtīts uz <b>' + e + '</b>',
+    sentHint: 'Ja vēstuli neredzi, pārbaudi arī mapes “Mēstules” un “Akcijas”.',
+    notSent: 'Neizdevās nosūtīt e-pastu. Lūdzu, raksti uz <a href="mailto:info@laundromat.lv">info@laundromat.lv</a> – mēs tev palīdzēsim.',
     openApp: 'Atvērt Laundromat app',
     copy: 'Kopēt', copied: 'Nokopēts ✓', selected: 'Iezīmēts – kopē',
     again: 'Spēlēt vēlreiz (demo)',
@@ -205,7 +210,7 @@ const T = {
     consH: 'Спасибо за участие!', consSub: 'Твой подарок:', yourGift: 'Твой подарок',
     valid: d => 'Код нужно использовать в течение недели – действует до <b>' + d + '</b>.',
     step1: 'Шаг 1 из 2 · Твои данные', step2: 'Шаг 2 из 2 · Сотри карту',
-    how: 'Как использовать код', how1: 'Открой приложение Laundromat', how2: 'Введи код', how3: 'Используй в любом филиале Laundromat', ticketTop: 'LAUNDROMAT · 24.–26.12.',
+    how: 'Как использовать код', how1: 'Открой приложение Laundromat', how2: 'Введи код из письма', how3: 'Используй в любом филиале Laundromat', ticketTop: 'LAUNDROMAT · 24.–26.12.',
     demo: 'Демо-версия: данные не сохраняются',
     first: 'Имя', last: 'Фамилия', email: 'E-mail', phone: 'Телефон',
     reg: 'Рег. №', city: 'Рига, Латвия', mail: 'E-mail', tel: 'Телефон',
@@ -217,7 +222,9 @@ const T = {
     submit: 'Получить скретч-карту',
     eName: 'Пожалуйста, введи имя и фамилию.',
     eEmail: 'Пожалуйста, введи корректный e-mail.',
-    ePhone: 'Пожалуйста, введи корректный номер телефона.',
+    ePhone: 'Номер телефона должен состоять из 8 цифр и начинаться с 2 (напр., 20000000).',
+    eEmailFake: 'Этот e-mail не похож на настоящий. Пожалуйста, введи свой постоянный e-mail.',
+    eEmailTypo: d => 'Может быть, @' + d + '? Пожалуйста, проверь e-mail.',
     eConsent: 'Для участия нужно согласиться с правилами акции.',
     eMarketing: 'Для участия нужно согласиться получать новости Laundromat по e-mail.',
     hint: 'Сотри защитный слой пальцем или мышкой',
@@ -226,7 +233,9 @@ const T = {
     youWon: 'Ты выиграл(-а)',
     loseH: 'В этот раз не повезло…', loseP1: 'Спасибо за участие! Попробуй ещё раз завтра.', loseP2: 'Счастливого Рождества от Laundromat!',
     winH: 'Поздравляем!', winSub: 'Ты выиграл(-а):',
-    sent: e => 'Код также отправлен на <b>' + e + '</b>.',
+    sent: e => 'Твой код отправлен на <b>' + e + '</b>',
+    sentHint: 'Если письма нет, проверь папки «Спам» и «Промоакции».',
+    notSent: 'Не удалось отправить письмо. Пожалуйста, напиши на <a href="mailto:info@laundromat.lv">info@laundromat.lv</a> – мы поможем.',
     openApp: 'Открыть приложение Laundromat',
     copy: 'Копировать', copied: 'Скопировано ✓', selected: 'Выделено – скопируй',
     again: 'Играть ещё раз (демо)',
@@ -287,20 +296,43 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
 
 /* ---- Forma ---- */
 const form = $('form');
+/* ---- Datu pārbaude ---- */
+function lvPhone(p) {
+  let d = String(p).replace(/\D/g, '');
+  if (d.length === 13 && d.startsWith('00371')) d = d.slice(5);
+  else if (d.length === 11 && d.startsWith('371')) d = d.slice(3);
+  return /^2\d{7}$/.test(d) ? d : '';
+}
+const EMAIL_TYPOS = { 'gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.lv':'gmail.com','gmal.com':'gmail.com','gmaill.com':'gmail.com','gnail.com':'gmail.com','gmail.cm':'gmail.com','gmail.con':'gmail.com','inbox.com':'inbox.lv','inbx.lv':'inbox.lv','inbox.lw':'inbox.lv','hotmial.com':'hotmail.com','hotmail.co':'hotmail.com','outlok.com':'outlook.com','outlook.co':'outlook.com','yahoo.co':'yahoo.com','yaho.com':'yahoo.com','mail.r':'mail.ru','mail.ry':'mail.ru','icloud.co':'icloud.com','iclod.com':'icloud.com' };
+const EMAIL_FAKE = /(^|\.)(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|maildrop|dispostable|throwawaymail|fakeinbox|mintemail|mohmal|emailondeck|tempr|discard)\.|^(example|test)\.(com|lv|org|net)$/;
+const EMAIL_FAKE_USER = /^(test|asdf|qwerty|aaa+|abc|xxx+|nav|none|noreply|no-reply)$/;
+function emailCheck(e) {
+  if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) || e.includes('..')) return 'bad';
+  const [u, dom] = e.split('@');
+  if (EMAIL_TYPOS[dom]) return EMAIL_TYPOS[dom];
+  if (EMAIL_FAKE.test(dom) || EMAIL_FAKE_USER.test(u)) return 'fake';
+  return '';
+}
+
 let player = {}, lastErr = '';
 let res = null;
 if (form) form.addEventListener('submit', e => {
   e.preventDefault();
   const v = id => $(id).value.trim();
   const d = { first: v('first'), last: v('last'), email: v('email'), phone: v('phone') };
-  let k = '';
+  let k = '', msg = '';
+  d.email = d.email.toLowerCase();
+  d.phone = lvPhone(d.phone);
+  const ec = emailCheck(d.email);
   if (!d.first || !d.last) k = 'eName';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) k = 'eEmail';
-  else if (d.phone.replace(/\D/g, '').length < 8) k = 'ePhone';
+  else if (ec === 'bad') k = 'eEmail';
+  else if (ec === 'fake') k = 'eEmailFake';
+  else if (ec) { k = 'eEmailTypo'; msg = T[lang].eEmailTypo(ec); }
+  else if (!d.phone) k = 'ePhone';
   else if (!$('consent').checked) k = 'eConsent';
   else if (!$('marketing').checked) k = 'eMarketing';
-  lastErr = k;
-  $('err').textContent = k ? t(k) : '';
+  lastErr = msg ? '' : k;
+  $('err').textContent = msg || (k ? t(k) : '');
   if (k) return;
   player = d;
   const btn = form.querySelector('button[type=submit]');
@@ -428,24 +460,16 @@ function renderResult() {
     box.innerHTML = '<img class="ricon" alt="" src="' + ICONS.bubbles.i + '"><h2>' + t('loseH') + '</h2><p>' + (LIMIT_DAY ? t('loseP1') : '') + '</p><p>' + t('loseP2') + '</p>';
     return;
   }
-  const code = esc(res.code);
+  const mail = res.emailSent
+    ? '<div class="codebox mailbox"><div class="mailtxt">📩 ' + T[lang].sent(esc(res.email)) + '</div><div class="mailhint">' + t('sentHint') + '</div></div>'
+    : '<div class="codebox mailbox"><div class="mailtxt">' + t('notSent') + '</div></div>';
   box.innerHTML = prizeVisual('ricon') + '<h2>' + t(res.consolation ? 'consH' : 'winH') + '</h2><p>' + t(res.consolation ? 'consSub' : 'winSub') + '</p><div class="prize">' + esc(res.prize) + '</div>' +
-    '<div class="codebox"><div class="code" id="code">' + code + '</div><button class="copy" type="button" id="copy">' + t('copy') + '</button></div>' +
+    mail +
     '<p class="valid">' + T[lang].valid(esc(res.validUntil)) + '</p>' +
     '<p>' + esc(res.text) + '</p>' +
-    '<div class="how"><div class="howh">' + t('how') + '</div><ol><li>' + t('how1') + '</li><li>' + t('how2') + ' <b>' + code + '</b></li><li>' + t('how3') + '</li></ol></div>' +
+    '<div class="how"><div class="howh">' + t('how') + '</div><ol><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' + t('how3') + '</li></ol></div>' +
     '<a class="btn app" href="' + esc(res.link) + '" target="_blank" rel="noopener">' + t('openApp') + '</a>' +
-    '<p>' + (res.emailSent ? T[lang].sent(esc(res.email)) : t('saved')) + '</p>' + (res.consolation ? '<p>' + t('loseP2') + '</p>' : '');
-  const cp = $('copy');
-  if (cp) cp.addEventListener('click', () => {
-    const ok = () => { cp.textContent = t('copied'); setTimeout(() => { cp.textContent = t('copy'); }, 2000); };
-    const fallback = () => {
-      const range = document.createRange(); range.selectNodeContents($('code'));
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      try { document.execCommand('copy') ? ok() : (cp.textContent = t('selected')); } catch (e) { cp.textContent = t('selected'); }
-    };
-    try { navigator.clipboard.writeText(res.code).then(ok, fallback); } catch (e) { fallback(); }
-  });
+    (res.consolation ? '<p>' + t('loseP2') + '</p>' : '');
 }
 
 applyLang();
