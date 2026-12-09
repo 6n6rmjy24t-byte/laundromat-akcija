@@ -182,7 +182,7 @@ const T = {
     saved: 'Saglabā kodu – nokopē to vai uzņem ekrānuzņēmumu!',
     marketing: 'Piekrītu saņemt Laundromat jaunumus un piedāvājumus e-pastā. Piekrišanu varu atsaukt jebkurā brīdī. *',
     submit: 'Saņemt kasāmo kartīti',
-    eName: 'Lūdzu, ievadi vārdu un uzvārdu.',
+    eName: 'Lūdzu, ievadi savu īsto vārdu un uzvārdu (tikai burti).',
     eEmail: 'Lūdzu, ievadi derīgu e-pasta adresi.',
     ePhone: 'Telefona numuram jābūt 8 cipariem un jāsākas ar 2 (piem., 20000000).',
     eEmailFake: 'Šī e-pasta adrese neizskatās īsta. Lūdzu, ievadi savu pastāvīgo e-pastu.',
@@ -220,7 +220,7 @@ const T = {
     saved: 'Сохрани код – скопируй его или сделай скриншот!',
     marketing: 'Я согласен(-на) получать новости и предложения Laundromat по e-mail. Согласие можно отозвать в любой момент. *',
     submit: 'Получить скретч-карту',
-    eName: 'Пожалуйста, введи имя и фамилию.',
+    eName: 'Пожалуйста, введи настоящие имя и фамилию (только буквы).',
     eEmail: 'Пожалуйста, введи корректный e-mail.',
     ePhone: 'Номер телефона должен состоять из 8 цифр и начинаться с 2 (напр., 20000000).',
     eEmailFake: 'Этот e-mail не похож на настоящий. Пожалуйста, введи свой постоянный e-mail.',
@@ -305,9 +305,12 @@ function lvPhone(p) {
 }
 const EMAIL_TYPOS = { 'gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.lv':'gmail.com','gmal.com':'gmail.com','gmaill.com':'gmail.com','gnail.com':'gmail.com','gmail.cm':'gmail.com','gmail.con':'gmail.com','inbox.com':'inbox.lv','inbx.lv':'inbox.lv','inbox.lw':'inbox.lv','hotmial.com':'hotmail.com','hotmail.co':'hotmail.com','outlok.com':'outlook.com','outlook.co':'outlook.com','yahoo.co':'yahoo.com','yaho.com':'yahoo.com','mail.r':'mail.ru','mail.ry':'mail.ru','icloud.co':'icloud.com','iclod.com':'icloud.com' };
 const EMAIL_FAKE = /(^|\.)(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|sharklasers|getnada|maildrop|dispostable|throwawaymail|fakeinbox|mintemail|mohmal|emailondeck|tempr|discard)\.|^(example|test)\.(com|lv|org|net)$/;
-const EMAIL_FAKE_USER = /^(test|asdf|qwerty|aaa+|abc|xxx+|nav|none|noreply|no-reply)$/;
+const EMAIL_FAKE_USER = /^(test\d*|asdf\w*|qwert\w*|a+|b+|x+|abc\d*|nav|none|noreply|no-reply|fake\w*|spam\w*|\d+)$/;
+function nameOk(v) {
+  return /^[\p{L}][\p{L}\p{M} .'’-]{0,39}$/u.test(v) && /\p{L}.*\p{L}|^\p{L}$/u.test(v) && !/(.)\1\1\1/u.test(v) && !/\.\p{L}/u.test(v) && !/https?|www/i.test(v);
+}
 function emailCheck(e) {
-  if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) || e.includes('..')) return 'bad';
+  if (!/^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(e) || e.length > 100) return 'bad';
   const [u, dom] = e.split('@');
   if (EMAIL_TYPOS[dom]) return EMAIL_TYPOS[dom];
   if (EMAIL_FAKE.test(dom) || EMAIL_FAKE_USER.test(u)) return 'fake';
@@ -324,7 +327,7 @@ if (form) form.addEventListener('submit', e => {
   d.email = d.email.toLowerCase();
   d.phone = lvPhone(d.phone);
   const ec = emailCheck(d.email);
-  if (!d.first || !d.last) k = 'eName';
+  if (!nameOk(d.first) || !nameOk(d.last)) k = 'eName';
   else if (ec === 'bad') k = 'eEmail';
   else if (ec === 'fake') k = 'eEmailFake';
   else if (ec) { k = 'eEmailTypo'; msg = T[lang].eEmailTypo(ec); }
