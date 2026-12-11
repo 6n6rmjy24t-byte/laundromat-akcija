@@ -53,6 +53,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,11vw,52px);line-height:1.05;col
   <div class="lang" role="group" aria-label="Valoda / Язык">
     <button type="button" data-lang="lv" aria-pressed="true">LV</button>
     <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
 </div>
 <header>
@@ -240,6 +241,44 @@ const T = {
     copy: 'Копировать', copied: 'Скопировано ✓', selected: 'Выделено – скопируй',
     again: 'Играть ещё раз (демо)',
     foot: 'Это демо-версия: введённые данные никуда не сохраняются и не отправляются, а призы выпадают случайно. В настоящей акции приз выберет сервер в зависимости от остатка.',
+  },
+  en: {
+    doc: 'Laundromat Christmas scratch card',
+    title: 'Scratch. Win. Wash.', panel: 'A gift for every customer!',
+    lead: 'From 24 to 26 December every Laundromat customer gets a gift – up to 90% off, a free cycle, or even €50 in their app wallet.',
+    consH: 'Thanks for joining!', consSub: 'Your gift:', yourGift: 'Your gift',
+    valid: d => 'Use the code within a week – valid until <b>' + d + '</b>.',
+    step1: 'Step 1 of 2 · Your details', step2: 'Step 2 of 2 · Scratch the card',
+    how: 'How to use the code', how1: 'Open the Laundromat app', how2: 'Enter the code from the e-mail', how3: 'Use it at any Laundromat branch', ticketTop: 'LAUNDROMAT · 24–26.12.',
+    demo: 'Demo version: no data is saved',
+    first: 'First name', last: 'Last name', email: 'E-mail', phone: 'Phone',
+    reg: 'Reg. No.', city: 'Riga, Latvia', mail: 'E-mail', tel: 'Phone',
+    consentA: 'I have read the', rules: 'campaign rules', consentB: 'and agree to my data being processed for the campaign. *',
+    wait: 'Preparing your card…', eGeneric: 'Something went wrong. Please try again.',
+    closedBeforeH: 'The campaign starts on 24 December', closedBeforeP: 'Scan the QR code from 24 to 26 December!', closedAfterH: 'The campaign has ended', closedAfterP: 'Thanks for your interest and happy holidays!',
+    saved: 'Save the code – copy it or take a screenshot!',
+    marketing: 'I agree to receive Laundromat news and offers by e-mail. I can withdraw consent at any time. *',
+    submit: 'Get my scratch card',
+    eName: 'Please enter your real first and last name (letters only).',
+    eEmail: 'Please enter a valid e-mail address.',
+    ePhone: 'Phone number must be 8 digits and start with 2 (e.g., 20000000).',
+    eEmailFake: "This e-mail doesn't look real. Please enter your permanent e-mail.",
+    eEmailTypo: d => 'Did you mean @' + d + '? Please check your e-mail.',
+    eConsent: 'To take part, you need to agree to the campaign rules.',
+    eMarketing: 'To take part, you need to agree to receive Laundromat news by e-mail.',
+    hint: 'Scratch the card with your finger or mouse',
+    scratch1: 'SCRATCH HERE', scratch2: 'to reveal your prize',
+    tryAgain: 'Try again', unlucky: 'No luck this time',
+    youWon: 'You won',
+    loseH: 'No luck this time…', loseP1: 'Thanks for joining! Try again tomorrow.', loseP2: 'Merry Christmas from Laundromat!',
+    winH: 'Congratulations!', winSub: 'You won:',
+    sent: e => 'Your discount code has been sent to <b>' + e + '</b>',
+    sentHint: 'If you don\'t see the e-mail, check your "Spam" and "Promotions" folders too.',
+    notSent: 'We couldn\'t send the e-mail. Please write to <a href="mailto:info@laundromat.lv">info@laundromat.lv</a> – we\'ll help.',
+    openApp: 'Open Laundromat app',
+    copy: 'Copy', copied: 'Copied ✓', selected: 'Selected – copy it',
+    again: 'Play again (demo)',
+    foot: 'This is a demo version: the data you enter is not saved or sent anywhere, and prizes are random. In the real campaign the server chooses the prize based on stock, and everyone who doesn\'t win another prize gets −20% off.',
   }
 };
 
@@ -259,7 +298,10 @@ fetch(API + '?api=config').then(r => r.json()).then(c => {
 }).catch(() => {});
 
 let lang = 'lv';
-try { lang = localStorage.getItem('lm-lang') || ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'lv'); } catch (e) {}
+try {
+  const nav = (navigator.language || '').toLowerCase();
+  lang = localStorage.getItem('lm-lang') || (nav.startsWith('ru') ? 'ru' : nav.startsWith('en') ? 'en' : 'lv');
+} catch (e) {}
 if (!T[lang]) lang = 'lv';
 const t = k => T[lang][k];
 
